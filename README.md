@@ -164,6 +164,7 @@ inert — rotation still requires a manual restart.
 | `cookieName` | `_oauth2_proxy` | Must differ between fleets on different issuers sharing a cookie domain. See [Running two fleets](#running-two-fleets) |
 | `allowUnverifiedEmail` | `false` | **Must be `true` against Authentik.** See [Unverified email](#unverified-email) |
 | `allowedGroups` | `[]` | See [Authorization](#authorization). Overridable per entry |
+| `approvalPrompt` | `""` | `approval_prompt` sent to the issuer; empty omits the flag and oauth2-proxy sends `force`. Set `auto` for issuers (such as Dex) that show a consent screen on every login when asked to `force` |
 | `replicas` | `1` | Overridable per entry |
 | `deploymentAnnotations` | `reloader.stakater.com/auto: "true"` | Applied to the Deployment's `metadata.annotations`, not the pod template |
 | `podSecurityContext` | `runAsNonRoot: true`, `seccompProfile.type: RuntimeDefault` | |
