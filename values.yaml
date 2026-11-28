@@ -74,6 +74,18 @@ existingSecret: oauth2-proxy-credentials
 # the reason this is safe - the reason is that the claim gates nothing.)
 allowUnverifiedEmail: false
 
+# The OAuth `approval_prompt` oauth2-proxy sends to the issuer.
+#
+# oauth2-proxy sends `approval_prompt=force` when neither this nor `prompt` is
+# set (legacy behaviour, v7.15.x). Some issuers treat `force` as "always show
+# the consent screen", overriding their own skip-consent setting: Dex does, so
+# every login through this chart stops on a "Grant Access" page even with
+# Dex's `oauth2.skipApprovalScreen: true`. Set `auto` to let the issuer decide.
+#
+# Empty (the default) omits the flag, so oauth2-proxy's own default applies and
+# existing releases behave exactly as before.
+approvalPrompt: ""
+
 # OIDC groups permitted to authenticate, chart-wide. Empty (the default)
 # means every identity the issuer authenticates is admitted - with
 # --email-domain=* hardcoded, the IdP's application policy is then the

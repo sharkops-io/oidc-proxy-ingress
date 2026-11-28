@@ -63,6 +63,9 @@ spec:
             {{- range $allowedGroups }}
             - --allowed-group={{ . }}
             {{- end }}
+            {{- if $.Values.approvalPrompt }}
+            - --approval-prompt={{ $.Values.approvalPrompt }}
+            {{- end }}
             {{- if $.Values.cookieDomain }}
             - --cookie-domain={{ $.Values.cookieDomain }}
             {{- end }}

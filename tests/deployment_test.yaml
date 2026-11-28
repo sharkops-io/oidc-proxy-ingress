@@ -380,6 +380,38 @@ tests:
           path: spec.template.spec.containers[0].args[3]
           value: --redirect-url=https://hubble.example.com/oauth2/callback
 
+  - it: should not pass an approval prompt by default
+    set:
+      ingresses:
+        - name: hubble-ui
+          host: hubble.example.com
+          tlsSecret: hubble-tls
+          upstream: http://hubble-ui.kube-system.svc.cluster.local:80
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].args
+          content: --approval-prompt=auto
+      - notContains:
+          path: spec.template.spec.containers[0].args
+          content: --approval-prompt=force
+
+  - it: should pass the approval prompt when set
+    set:
+      approvalPrompt: auto
+      ingresses:
+        - name: hubble-ui
+          host: hubble.example.com
+          tlsSecret: hubble-tls
+          upstream: http://hubble-ui.kube-system.svc.cluster.local:80
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].args
+          content: --approval-prompt=auto
+      # The flag must not disturb the positional args other tests pin.
+      - equal:
+          path: spec.template.spec.containers[0].args[3]
+          value: --redirect-url=https://hubble.example.com/oauth2/callback
+
   # Two proxy fleets pointed at different IdPs must not share a cookie name.
   # oauth2-proxy's default is _oauth2_proxy for every instance, so two releases
   # on one cookie domain overwrite each other's sessions - and, sharing a
